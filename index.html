@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Для Леры Коротковой 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #ff1493;
+      --light: #ffb6c1;
+      --dark: #c71585;
+      --bg: #fff9fb;
+      --text: #2d2d2d;
+      --white: #ffffff;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffeef2 0%, #f8e6ec 30%, #f0d8e0 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Montserrat', sans-serif;
+      color: var(--text);
+      overflow-x: hidden;
+      position: relative;
+      line-height: 1.6;
+    }
+
+    body::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: 
+        radial-gradient(circle at 20% 30%, rgba(255, 182, 193, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(255, 20, 147, 0.08) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(255, 105, 180, 0.07) 0%, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .valentine-card {
+      max-width: 800px;
+      width: 90%;
+      text-align: center;
+      padding: 2.5rem 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .header {
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeInUp 1.2s ease-out forwards;
+    }
+
+    .title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 3.2rem);
+      color: var(--primary);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 20px rgba(255, 20, 147, 0.25);
+      margin-bottom: 1rem;
+    }
+
+    .subtitle {
+      font-size: clamp(1rem, 3.5vw, 1.4rem);
+      color: var(--dark);
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .heart-container {
+      position: relative;
+      width: clamp(220px, 65vw, 360px);
+      height: clamp(220px, 65vw, 360px);
+      margin: 0 auto 2.8rem;
+      perspective: 1000px;
+    }
+
+    .heart {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #ff1493 0%, #ff416c 50%, #ff6b6b 100%);
+      clip-path: path('M0,160 C0,240 64,320 160,320 C256,320 320,240 320,160 C320,71.6 248.4,0 160,0 C71.6,0 0,71.6 0,160 Z');
+      border-radius: 50% 50% 0 0;
+      transform-origin: center;
+      animation: pulse 3s ease-in-out infinite;
+      box-shadow:
+        0 12px 40px rgba(255, 20, 147, 0.4),
+        0 0 60px rgba(255, 105, 180, 0.3);
+      z-index: 2;
+    }
+
+    .heart::before,
+    .heart::after {
+      content: '';
+      position: absolute;
+      width: 160px;
+      height: 160px;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .heart::before {
+      top: -40px;
+      left: 0;
+    }
+
+    .heart::after {
+      top: -40px;
+      right: 0;
+    }
+
+    .name {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.4rem, 4.5vw, 2.4rem);
+      font-weight: 700;
+      color: var(--white);
+      text-shadow:
+        0 2px 8px rgba(0,0,0,0.25),
+        0 0 20px rgba(255,255,255,0.9);
+      z-index: 3;
+      opacity: 0;
+      animation: fadeIn 1.5s ease-out 0.8s forwards, glow 2.5s ease-in-out 2s infinite alternate;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .wishes {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-top: 1.5rem;
+      opacity: 0;
+      animation: fadeIn 1.8s ease-out 1.5s forwards;
+    }
+
+    .wish {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 18px;
+      padding: 1.2rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 6px 20px rgba(255, 105, 180, 0.15),
+        0 2px 6px rgba(0,0,0,0.05);
+      border-left: 4px solid var(--primary);
+      transform: scale(0.95);
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+    }
+
+    .wish.appear {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    .wish-heart {
+      font-size: 1.6rem;
+      color: var(--primary);
+      margin-right: 14px;
+      animation: float 2.2s ease-in-out infinite;
+    }
+
+    .wish-text {
+      font-size: clamp(1.1rem, 3.8vw, 1.5rem);
+      font-weight: 600;
+      color: var(--dark);
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    .footer {
+      margin-top: 2.5rem;
+      font-size: clamp(1rem, 3.2vw, 1.3rem);
+      color: var(--primary);
+      font-style: italic;
+      font-weight: 500;
+      opacity: 0;
+      animation: fadeIn 2s ease-out 3s forwards;
+    }
+
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow:
+          0 2px 8px rgba(0,0,0,0.25),
+          0 0 20px rgba(255,255,255,0.9);
+      }
+      to {
+        text-shadow:
+          0 3px 12px rgba(0,0,0,0.3),
+          0 0 35px rgba(255,255,255,1),
+          0 0 60px rgba(255, 182, 193, 0.8);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+
+    .particle {
+      position: absolute;
+      background: var(--white);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.7;
+      animation: particleFloat linear forwards;
+    }
+
+    @keyframes particleFloat {
+      to {
+        transform: translateY(-100vh) translateX(40px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .valentine-card {
+        padding: 1.8rem 1rem;
+      }
+      
+      .wish {
+        padding: 1rem 1.4rem;
+      }
+      
+      .wish-text {
+        font-size: 1.15rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .wish-text {
+        font-size: 1rem;
+      }
+      
+      .wish-heart {
+        font-size: 1.4rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="valentine-card">
+    <div class="header">
+      <h1 class="title">С наступающим днем всех влюбленных</h1>
+      <p class="subtitle">ну это самое кароче ааа это тебе)</p>
+    </div>
+
+    <div class="heart-container">
+      <div class="heart"></div>
+      <div class="name">Коротковой</div>
+    </div>
+
+    <div class="wishes" id="wishes">
+      <div class="wish">
+        <span class="wish-heart">♥</span>
+        <span class="wish-text">Шуке</span>
+      </div>
+      <div class="wish">
+        <span class="wish-heart">♥</span>
+        <span class="wish-text">Черному квадрату</span>
+      </div>
+      <div class="wish">
+        <span class="wish-heart">♥</span>
+        <span class="wish-text">3 руки</span>
+      </div>
+      <div class="wish">
+        <span class="wish-heart">♥</span>
+        <span class="wish-text">Енисею</span>
+      </div>
+      <div class="wish">
+        <span class="wish-heart">♥</span>
+        <span class="wish-text">И Лере</span>
+      </div>
+    </div>
+
+    <div class="footer">with love</div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const wishes = document.querySelectorAll('.wish');
+      wishes.forEach((wish, i) => {
+        setTimeout(() => wish.classList.add('appear'), 1800 + i * 300);
+      });
+
+      createParticles();
+      setInterval(createParticles, 4000);
+
+      document.addEventListener('mousemove', (e) => {
+        const heart = document.querySelector('.heart');
+        const name = document.querySelector('.name');
+        const maxX = window.innerWidth;
+        const maxY = window.innerHeight;
+        const percentX = e.clientX / maxX;
+        const percentY = e.clientY / maxY;
+        const moveX = (percentX - 0.5) * 12;
+        const moveY = (percentY - 0.5) * 12;
+        heart.style.transform = `translate(${moveX}px, ${moveY}px) scale(${1 + Math.sin(Date.now() / 600) * 0.03})`;
+        name.style.transform = `translate(calc(-50% + ${moveX * 0.3}px), calc(-50% + ${moveY * 0.3}px))`;
+      });
+    });
+
+    function createParticles() {
+      const colors = ['#ff69b4', '#ff1493', '#ff416c', '#ffb6c1', '#ff85a2'];
+      const container = document.body;
+      const count = 12;
+
+      for (let i = 0; i < count; i++) {
+        setTimeout(() => {
+          const p = document.createElement('div');
+          p.className = 'particle';
+          const size = Math.random() * 6 + 3;
+          const posX = Math.random() * 100;
+          const duration = Math.random() * 12 + 8;
+          const delay = Math.random() * 3;
+          const color = colors[Math.floor(Math.random() * colors.length)];
+
+          p.style.width = `${size}px`;
+          p.style.height = `${size}px`;
+          p.style.left = `${posX}%`;
+          p.style.bottom = '-20px';
+          p.style.backgroundColor = color;
+          p.style.animationDuration = `${duration}s`;
+          p.style.animationDelay = `${delay}s`;
+
+          container.appendChild(p);
+
+          setTimeout(() => p.remove(), (duration + delay) * 1000);
+        }, i * 250);
+      }
+    }
+  </script>
+</body>
+</html>
